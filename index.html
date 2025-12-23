@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+Thank you for your patience, your next survey is loading…
+
+<script>
+const email = new URLSearchParams(window.location.search).get("email");
+
+if (!email) {
+  document.body.innerText = "Missing email.";
+  throw new Error("Missing email");
+}
+
+fetch("https://defaultbd7eddbe7b5442d7a1f0f8166de666.30.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/3a77c1c088d8467aba03f42005ba0b0c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dGLojtjhflaZgb7FSQq2nOGuyBTJYa7oLfBo6O4qWqc", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ email })
+})
+.then(res => res.json())
+.then(data => {
+  if (!data.redirectUrl) {
+    document.body.innerText = "Thank you for your time, no more pending surveys.";
+    return;
+  }
+  window.location.href = data.redirectUrl;
+})
+.catch(() => {
+  document.body.innerText = "Error connecting to system.";
+});
+</script>
+
+</body>
+</html>
